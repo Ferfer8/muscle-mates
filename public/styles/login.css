@@ -927,3 +927,48 @@ select {
 .login-box .field:nth-child(2) .toggle-pw {
     right: 58px;
 }
+
+/* ---------- Login and signup on small screens ---------- */
+/* The form isn't lined up with a video side here, so the spacing is tightened: both login buttons show without scrolling on most phones */
+@media (max-width: 900px) {
+    .body-content-signup {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .signup-visual {
+        justify-content: center;
+    }
+
+    /* The dark logo: the light one is made to sit on the video */
+    .brand img {
+        width: 96px;
+        margin: 0 auto;
+        content: url("../assets/logo/logo.png");
+    }
+
+    .login-box .signup-heading {
+        top: 0;
+    }
+
+    .form-box-signup.login-box {
+        --login-gap: 24px;
+    }
+
+    .login-fields {
+        height: auto;
+        padding-top: 0;
+        margin-bottom: 8px;
+    }
+
+    .form-note {
+        margin: 0 0 32px;
+    }
+}
+
+/* The narrowest phones: "Forgot password?" is kept on one line, so it needs a smaller size */
+@media (max-width: 360px) {
+    .login-box .signup-heading {
+        font-size: 27px;
+    }
+}

@@ -98,6 +98,7 @@ function renderChat(conversation) {
 
     return `
         <div class="chat-header">
+            <button type="button" class="chat-back" aria-label="Back to conversations"><i class='bx bx-chevron-left'></i></button>
             <span class="avatar-wrap">
                 ${chatAvatar(conversation, 44)}
                 <span class="online-dot" title="Online" ${conversation.online ? "" : "hidden"}></span>
@@ -306,6 +307,7 @@ async function openChat(personId) {
     const loadId = ++chatLoadId;
     const pane = document.getElementById("chatPane");
     pane.innerHTML = renderChat(conversation);
+    document.getElementById("messagesPage").classList.add("chat-open");   // small screens show the chat instead of the list
     refreshConversationList();
 
     try {
@@ -319,8 +321,21 @@ async function openChat(personId) {
     } catch (error) {
         if (loadId === chatLoadId) showChatError("Couldn't load this chat right now.");
     }
+    // Not on small screens, where focusing the box would open the keyboard over the chat
     const input = document.getElementById("messageInput");
-    if (input) input.focus();
+    if (input && !window.matchMedia("(max-width: 900px)").matches) input.focus();
+}
+
+// Goes back from a chat to the conversation list (the button only shows on small screens)
+function closeChat() {
+    const lastChatId = activeChatId;
+    activeChatId = null;
+    chatMessages = [];
+    chatLoadId++;   // a history that is still loading is ignored
+    document.getElementById("messagesPage").classList.remove("chat-open");
+    document.getElementById("chatPane").innerHTML = renderChat(null);
+    refreshConversationList();
+    document.querySelector(`.conversation[data-conversation="${lastChatId}"]`)?.focus();
 }
 
 // Called after the page is shown
@@ -403,6 +418,7 @@ document.addEventListener("input", (e) => {
 });
 
 document.addEventListener("click", (e) => {
+    if (e.target.closest(".chat-back")) return closeChat();
     const row = e.target.closest(".conversation[data-conversation]");
     if (row && document.getElementById("messagesPage")) openChat(row.dataset.conversation);
 });

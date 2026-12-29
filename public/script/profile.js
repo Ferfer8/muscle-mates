@@ -23,7 +23,9 @@ function renderProfilePage() {
         </header>
         <div class="profile-page" id="profilePage">
             <p class="profile-loading">Loading profile...</p>
-        </div>`;
+        </div>
+        <!-- Small screens only, where the sidebar's Credits link is hidden -->
+        <p class="mobile-credits"><a href="#" data-open-credits>Credits</a> &middot; &copy; 2024&ndash;2026 Jennifer Nggada</p>`;
 }
 
 // The profile being shown (yours, or someone else's) and whether it is yours

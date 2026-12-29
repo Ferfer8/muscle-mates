@@ -164,7 +164,9 @@ function setupMasonry() {
     const pins = Array.from(container.querySelectorAll(".pin"));   // kept in newest-first order
 
     masonryObserver = new ResizeObserver(() => {
-        const count = Math.max(1, Math.floor((container.clientWidth + COLUMN_GAP) / (MIN_COLUMN_WIDTH + COLUMN_GAP)));
+        // Small screens always get at least two columns, so a phone shows more than one post at a time
+        const fewest = window.matchMedia("(max-width: 900px)").matches ? 2 : 1;
+        const count = Math.max(fewest, Math.floor((container.clientWidth + COLUMN_GAP) / (MIN_COLUMN_WIDTH + COLUMN_GAP)));
         // Only rebuilds when the number of columns actually changes (e.g. when the sidebar is collapsed)
         if (Number(container.dataset.columns) !== count) layoutMasonry(container, pins, count);
     });

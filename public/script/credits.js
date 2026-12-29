@@ -80,7 +80,7 @@ function closeCredits() {
 }
 
 document.addEventListener("click", (e) => {
-    const link = e.target.closest("#creditsLink");
+    const link = e.target.closest("#creditsLink, [data-open-credits]");
     if (link) {
         e.preventDefault();   // it is a "#" link, so it must not jump to the top of the page or change the route
         return openCredits(link);
